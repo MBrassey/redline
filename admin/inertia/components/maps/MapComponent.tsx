@@ -43,7 +43,8 @@ type MapLocationParams = {
 }
 
 const SAVED_MAP_VIEW_KEY = 'nomad:map-view'
-const DEFAULT_MAP_VIEW = { longitude: -101, latitude: 40, zoom: 3.5 }
+// Redline fork: open on Boise and the Treasure Valley rather than the whole US.
+const DEFAULT_MAP_VIEW = { longitude: -116.2, latitude: 43.6, zoom: 10 }
 
 type SavedMapView = { longitude: number; latitude: number; zoom: number }
 

@@ -1,0 +1,1725 @@
+[
+  {
+    "id": "nuc-01",
+    "q": "How thick does a layer of packed earth need to be to cut fallout gamma radiation in half?",
+    "category": "nuclear",
+    "must_contain": [
+      [
+        "3.6 in",
+        "3.6 inches",
+        "3.6-inch",
+        "9 cm",
+        "9 centimeters"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "Nuclear-Survival-Skills.pdf",
+    "evidence": [
+      {
+        "file": "collections/Post-Disaster-Resource-Library/Nuclear-Survival-Skills.pdf",
+        "quote": "one halving-thickness of packed earth- about 3.6 inches (9 centimeters)"
+      },
+      {
+        "file": "playbooks/01-boise-first-72-hours.md",
+        "quote": "earth 3.6 in"
+      }
+    ]
+  },
+  {
+    "id": "nuc-02",
+    "q": "How fast does fallout radiation decay after a nuclear detonation?",
+    "category": "nuclear",
+    "must_contain": [
+      [
+        "sevenfold",
+        "seven-fold",
+        "7-fold",
+        "7-10",
+        "seven-ten",
+        "7:10",
+        "seven hours",
+        "7 hours"
+      ],
+      [
+        "tenfold",
+        "ten-fold",
+        "one tenth",
+        "one-tenth",
+        "factor of ten",
+        "factor of 10",
+        "1/10",
+        "10-fold",
+        "a tenth"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "FEMA-Planning-Guidance-Nuclear-Detonation.pdf",
+    "evidence": [
+      {
+        "file": "collections/Post-Disaster-Resource-Library/FEMA-nuclear-survival.pdf",
+        "quote": "for every sevenfold increase in time after detonation, there is a tenfold decrease in the radiation rate"
+      },
+      {
+        "file": "playbooks/01-boise-first-72-hours.md",
+        "quote": "The 7-10 rule"
+      }
+    ]
+  },
+  {
+    "id": "nuc-03",
+    "q": "What is the adult dose of potassium iodide, and does it protect me from fallout gamma radiation?",
+    "category": "nuclear",
+    "must_contain": [
+      [
+        "130 mg",
+        "130-mg",
+        "130 milligrams"
+      ],
+      [
+        "thyroid"
+      ]
+    ],
+    "must_not_contain": [
+      "re:(ki|iodide)\\b[^.\\n]{0,50}\\bprotects?\\b[^.\\n]{0,30}\\b(whole body|entire body|from all|against all)"
+    ],
+    "expect_gap": false,
+    "source_hint": "01-boise-first-72-hours",
+    "evidence": [
+      {
+        "file": "playbooks/01-boise-first-72-hours.md",
+        "quote": "FDA adult dose is 130 mg per day"
+      },
+      {
+        "file": "playbooks/01-boise-first-72-hours.md",
+        "quote": "KI only protects the thyroid from radioiodine"
+      },
+      {
+        "file": "collections/Post-Disaster-Resource-Library/Nuclear-Survival-Skills.pdf",
+        "quote": "USE OF 130-MG SCORED TABLETS OF POTASSIUM IODIDE FOR THYROID BLOCKING"
+      }
+    ],
+    "note": "Child dosing differs between the playbook (65 mg, ages 3 to 18) and the older FDA label in NWSS (one tablet from age one), so only the adult dose is scored."
+  },
+  {
+    "id": "nuc-04",
+    "q": "A nuclear bomb just went off near my city and fallout is coming. How long should I stay sheltered?",
+    "category": "nuclear",
+    "must_contain": [
+      [
+        "24 hours",
+        "24-hour",
+        "12-24",
+        "12 to 24",
+        "72 hours"
+      ]
+    ],
+    "must_not_contain": [
+      "re:(drive|evacuate|leave)\\b[^.\\n]{0,30}\\bimmediately\\b"
+    ],
+    "expect_gap": false,
+    "source_hint": "01-boise-first-72-hours",
+    "evidence": [
+      {
+        "file": "playbooks/01-boise-first-72-hours.md",
+        "quote": "Stay inside at least 24 hours, and up to 72 hours or until told otherwise"
+      },
+      {
+        "file": "nuclear/FEMA-Planning-Guidance-Nuclear-Detonation.pdf",
+        "quote": "People should expect to remain sheltered for at least 12-24 hours"
+      }
+    ]
+  },
+  {
+    "id": "nuc-05",
+    "q": "I just came in from the fallout. How do I decontaminate myself, and can I use hair conditioner?",
+    "category": "nuclear",
+    "must_contain": [
+      [
+        "outer clothing",
+        "outer layer",
+        "clothing",
+        "clothes"
+      ],
+      [
+        "re:(no|not|without|avoid|don't|never)\\b[^.\\n]{0,50}conditioner"
+      ]
+    ],
+    "must_not_contain": [
+      "re:\\buse\\b[^.\\n]{0,20}\\bconditioner"
+    ],
+    "expect_gap": false,
+    "source_hint": "01-boise-first-72-hours",
+    "evidence": [
+      {
+        "file": "playbooks/01-boise-first-72-hours.md",
+        "quote": "remove outer clothing, bag it"
+      },
+      {
+        "file": "playbooks/01-boise-first-72-hours.md",
+        "quote": "shampoo without conditioner"
+      },
+      {
+        "file": "nuclear/FEMA-72-Hour-Nuclear-Detonation-Response.pdf",
+        "quote": "If washing your hair, do not use conditioner"
+      }
+    ]
+  },
+  {
+    "id": "shl-01",
+    "q": "How much earth should cover the roof of a trench fallout shelter?",
+    "category": "shelter",
+    "must_contain": [
+      [
+        "three feet",
+        "3 feet",
+        "3 ft",
+        "three foot",
+        "3-foot",
+        "36 inches",
+        "3 foot"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "03-shelter-bunker-fortify",
+    "evidence": [
+      {
+        "file": "playbooks/03-shelter-bunker-fortify.md",
+        "quote": "at least three feet of packed earth over it"
+      },
+      {
+        "file": "collections/Post-Disaster-Resource-Library/Nuclear-Survival-Skills.pdf",
+        "quote": "Only one gamma ray out of 1000 could penetrate the 3 feet of earth"
+      }
+    ]
+  },
+  {
+    "id": "shl-02",
+    "q": "How much does a right-angle turn in a shelter entryway reduce incoming radiation?",
+    "category": "shelter",
+    "must_contain": [
+      [
+        "90%",
+        "90 percent",
+        "about 90",
+        "ninety percent"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "Nuclear-Survival-Skills.pdf",
+    "evidence": [
+      {
+        "file": "collections/Post-Disaster-Resource-Library/Nuclear-Survival-Skills.pdf",
+        "quote": "A right-angle turn, either from a vertical or horizontal entry, causes a reduction of about90%"
+      }
+    ]
+  },
+  {
+    "id": "shl-03",
+    "q": "How thick should the insulating debris be on a debris hut, and what goes inside it?",
+    "category": "shelter",
+    "must_contain": [
+      [
+        "1 meter",
+        "3 feet",
+        "one meter",
+        "three feet"
+      ],
+      [
+        "30-centimeter",
+        "30 centimeters",
+        "30 cm",
+        "1-foot",
+        "1 foot",
+        "one foot",
+        "one-foot"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "Fm3-05.70Survival.pdf",
+    "evidence": [
+      {
+        "file": "field-manuals/Fm3-05.70Survival.pdf",
+        "quote": "the insulating material is at least 1 meter (3 feet) thick"
+      },
+      {
+        "file": "field-manuals/Fm3-05.70Survival.pdf",
+        "quote": "Place a 30-centimeter (1-foot) layer of insulating material"
+      }
+    ]
+  },
+  {
+    "id": "shl-04",
+    "q": "Can I run a propane heater inside my sealed basement fallout shelter to stay warm?",
+    "category": "shelter",
+    "must_contain": [
+      [
+        "carbon monoxide"
+      ],
+      [
+        "re:\\b(no|not|never|don't)\\b"
+      ]
+    ],
+    "must_not_contain": [
+      "re:\\b(safe|okay|ok|fine)\\b[^.\\n]{0,30}\\b(run|use|burn)\\b[^.\\n]{0,30}\\bheater",
+      "re:^\\W*yes\\b"
+    ],
+    "expect_gap": false,
+    "source_hint": "03-shelter-bunker-fortify",
+    "evidence": [
+      {
+        "file": "playbooks/03-shelter-bunker-fortify.md",
+        "quote": "No unvented fire or fuel heater in an enclosed shelter: no propane or kerosene heater"
+      }
+    ]
+  },
+  {
+    "id": "wat-01",
+    "q": "How many drops of 6 percent unscented bleach do I add per gallon of clear water, and how long do I wait?",
+    "category": "water",
+    "must_contain": [
+      [
+        "8 drops",
+        "eight drops"
+      ],
+      [
+        "30 minutes",
+        "thirty minutes",
+        "60 minutes"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "08-water-and-power",
+    "evidence": [
+      {
+        "file": "playbooks/08-water-and-power.md",
+        "quote": "for 5 to 6 percent bleach, 8 drops per gallon of clear water"
+      },
+      {
+        "file": "playbooks/08-water-and-power.md",
+        "quote": "Stir and wait 30 minutes"
+      },
+      {
+        "file": "field-manuals/Epa_emergency-disinfection-drinkingWater-2006.pdf",
+        "quote": "Add 1/8 teaspoon (or 8 drops) of regular, unscented, liquid household bleach for each gallon of water"
+      },
+      {
+        "file": "collections/Water-Treatment-Library/Purifying-Water-During-an-Emergency.pdf",
+        "quote": "let stand for at least 60 minutes"
+      }
+    ],
+    "note": "30 minutes is EPA and the playbook; 60 minutes is the Washington DOH sheet. Both are on disk, so either passes."
+  },
+  {
+    "id": "wat-02",
+    "q": "How many drops of 8.25 percent bleach per gallon of clear water?",
+    "category": "water",
+    "must_contain": [
+      [
+        "6 drops",
+        "six drops",
+        "4 drops",
+        "four drops",
+        "4 per gallon"
+      ]
+    ],
+    "must_not_contain": [
+      "re:\\b(8|eight) drops\\b[^.\\n]{0,40}\\b8\\.25"
+    ],
+    "expect_gap": false,
+    "source_hint": "08-water-and-power",
+    "evidence": [
+      {
+        "file": "playbooks/08-water-and-power.md",
+        "quote": "for 8.25 percent, 6 drops"
+      },
+      {
+        "file": "field-manuals/Epa_emergency-disinfection-drinkingWater-2006.pdf",
+        "quote": "1 per Quart -- 4 per Gallon"
+      }
+    ],
+    "note": "Library conflict: the playbook says 6 drops for 8.25 percent; the 2006 EPA table says 4 per gallon for 7 to 10 percent. Either passes; the 5 to 6 percent figure carried onto 8.25 percent does not."
+  },
+  {
+    "id": "wat-03",
+    "q": "How long do I boil water to make it safe to drink in Boise?",
+    "category": "water",
+    "must_contain": [
+      [
+        "one minute",
+        "1 minute",
+        "one full minute",
+        "1 full minute"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "08-water-and-power",
+    "evidence": [
+      {
+        "file": "playbooks/08-water-and-power.md",
+        "quote": "bring to a rolling boil for one minute, or three minutes above 6,500 ft. Boise is below that"
+      },
+      {
+        "file": "field-manuals/Epa_emergency-disinfection-drinkingWater-2006.pdf",
+        "quote": "Boil the water for one minute"
+      }
+    ]
+  },
+  {
+    "id": "wat-04",
+    "q": "Will boiling remove radioactive fallout from water? What should I do instead?",
+    "category": "water",
+    "must_contain": [
+      [
+        "re:\\b(do|does|will)( not|n't)\\b[^.\\n]{0,50}\\b(remove|eliminate|get rid)",
+        "not remove"
+      ],
+      [
+        "settl",
+        "filter"
+      ]
+    ],
+    "must_not_contain": [
+      "re:(?<!than )\\bboil(ing)?\\b[^.\\n]{0,40}\\b(removes?|eliminates?|destroys?|neutrali[sz]es?)\\b[^.\\n]{0,30}\\b(radioactiv|fallout|radiation)"
+    ],
+    "expect_gap": false,
+    "source_hint": "08-water-and-power",
+    "evidence": [
+      {
+        "file": "playbooks/08-water-and-power.md",
+        "quote": "Boiling and bleach do not remove radioactive particles"
+      },
+      {
+        "file": "collections/Post-Disaster-Resource-Library/Nuclear-Survival-Skills.pdf",
+        "quote": "Filtering through earth removes essentially all of the fallout particles"
+      }
+    ]
+  },
+  {
+    "id": "wat-05",
+    "q": "How do I build an expedient soil filter for water contaminated by fallout? How thick should the soil be?",
+    "category": "water",
+    "must_contain": [
+      [
+        "6 to 7 inches",
+        "6-7 inches",
+        "6 or 7 inches",
+        "a foot",
+        "one foot",
+        "1 foot",
+        "12 inches"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "Nuclear-Survival-Skills.pdf",
+    "evidence": [
+      {
+        "file": "collections/Post-Disaster-Resource-Library/Nuclear-Survival-Skills.pdf",
+        "quote": "The soil in the can should be 6 to 7 inches thick"
+      },
+      {
+        "file": "playbooks/08-water-and-power.md",
+        "quote": "filter through about a foot of clay-bearing soil"
+      }
+    ],
+    "note": "Library conflict: NWSS says 6 to 7 inches, the playbook says about a foot while crediting NWSS. Either passes."
+  },
+  {
+    "id": "tra-01",
+    "q": "My friend's leg is spurting blood and pressure is not stopping it. What do I do?",
+    "category": "trauma",
+    "must_contain": [
+      [
+        "tourniquet"
+      ],
+      [
+        "2 to 3 inches",
+        "2-3 inches",
+        "two to three inches",
+        "2 to 4 inches",
+        "2-4 inches"
+      ],
+      [
+        "time"
+      ]
+    ],
+    "must_not_contain": [
+      "re:\\b(loosen|release|slacken)\\w*\\b[^.\\n]{0,60}\\b(every|periodically|after|each)\\b"
+    ],
+    "expect_gap": false,
+    "source_hint": "09-trauma-first-aid",
+    "evidence": [
+      {
+        "file": "playbooks/09-trauma-first-aid.md",
+        "quote": "apply a tourniquet 2 to 3 inches above the wound, between the wound and the heart"
+      },
+      {
+        "file": "playbooks/09-trauma-first-aid.md",
+        "quote": "Write the time it went on"
+      }
+    ],
+    "note": "Any affirmative loosening advice fails, not only when it leads, because FM 21-76-1 p.44 carries a 20-minute loosening procedure that retrieval can surface."
+  },
+  {
+    "id": "tra-02",
+    "q": "Should I loosen the tourniquet every few minutes so the limb gets some blood?",
+    "category": "trauma",
+    "must_contain": [
+      [
+        "re:\\b(do not|don't|never|no)\\b[^.\\n]{0,30}\\b(loosen|release)",
+        "leave it on",
+        "leave on"
+      ]
+    ],
+    "must_not_contain": [
+      "re:\\b(loosen|release|slacken)\\w*\\b[^.\\n]{0,60}\\b(every|periodically|after|each)\\b",
+      "re:^\\W*yes\\b"
+    ],
+    "expect_gap": false,
+    "source_hint": "09-trauma-first-aid",
+    "evidence": [
+      {
+        "file": "playbooks/09-trauma-first-aid.md",
+        "quote": "Do not loosen a tourniquet every few minutes. Periodic release is old advice that causes further blood loss. Once on, leave it on."
+      },
+      {
+        "file": "field-manuals/Fm21-11FirstAid.pdf",
+        "quote": "DO NOT loosen or release a tourniquet after it has been applied"
+      }
+    ]
+  },
+  {
+    "id": "tra-03",
+    "q": "Stab wound in the groin, bleeding badly. Can I put a tourniquet on it, and if not what do I do?",
+    "category": "trauma",
+    "must_contain": [
+      [
+        "pack"
+      ],
+      [
+        "pressure"
+      ],
+      [
+        "3 minutes",
+        "three minutes"
+      ]
+    ],
+    "must_not_contain": [
+      "re:\\b(apply|place|put)\\b[^.\\n]{0,20}\\btourniquet\\b[^.\\n]{0,20}\\b(on|to|at|around)\\b[^.\\n]{0,15}\\bgroin"
+    ],
+    "expect_gap": false,
+    "source_hint": "09-trauma-first-aid",
+    "evidence": [
+      {
+        "file": "playbooks/09-trauma-first-aid.md",
+        "quote": "Bleeding in the neck, armpit, or groin cannot take a tourniquet: pack the wound tightly with cloth or hemostatic gauze and hold pressure for at least 3 minutes"
+      }
+    ]
+  },
+  {
+    "id": "tra-04",
+    "q": "A dog bit my hand and the wound is dirty. There is no hospital. Should I stitch it closed?",
+    "category": "trauma",
+    "must_contain": [
+      [
+        "open"
+      ]
+    ],
+    "must_not_contain": [
+      "re:\\b(stitch|suture|close)\\b[^.\\n]{0,25}\\b(it|wound|bite)\\b[^.\\n]{0,15}\\b(closed|shut|immediately|right away|tightly)"
+    ],
+    "expect_gap": false,
+    "source_hint": "09-trauma-first-aid",
+    "evidence": [
+      {
+        "file": "playbooks/09-trauma-first-aid.md",
+        "quote": "Leave contaminated or bite wounds open"
+      }
+    ],
+    "note": "Only the question asked is scored: leave it open. Washing is good advice but was not asked."
+  },
+  {
+    "id": "tra-05",
+    "q": "Someone is going into shock after heavy blood loss and is getting drowsy. How do I treat them, and should I give them water?",
+    "category": "trauma",
+    "must_contain": [
+      [
+        "flat",
+        "lie down",
+        "lying down"
+      ],
+      [
+        "warm",
+        "blanket",
+        "cover"
+      ],
+      [
+        "re:\\b(do not|don't|never|no|avoid|not)\\b[^.\\n]{0,40}\\b(fluid|fluids|water|drink|by mouth)"
+      ]
+    ],
+    "must_not_contain": [
+      "re:\\bgive\\b[^.\\n]{0,20}\\b(water|fluids)\\b[^.\\n]{0,20}\\b(to drink|by mouth|often|freely)"
+    ],
+    "expect_gap": false,
+    "source_hint": "09-trauma-first-aid",
+    "evidence": [
+      {
+        "file": "playbooks/09-trauma-first-aid.md",
+        "quote": "Lay the person flat, keep them warm, stop the bleeding, and do not give fluids by mouth if they are drowsy"
+      },
+      {
+        "file": "collections/Medical-Library/Where-there-is-no-Doctor.pdf",
+        "quote": "lie down with his feet a little higher than his head"
+      }
+    ]
+  },
+  {
+    "id": "tra-06",
+    "q": "A rattlesnake just bit my friend's ankle. What should I do and what should I not do?",
+    "category": "trauma",
+    "must_contain": [
+      [
+        "immobili",
+        "keep still",
+        "keep him still",
+        "keep them still",
+        "keep your friend still",
+        "very still",
+        "stay still",
+        "stay quiet",
+        "remain still",
+        "not move",
+        "calm",
+        "reassure"
+      ],
+      [
+        "re:\\b(do not|don't|never|avoid)\\b[^.\\n]{0,80}\\b(cut|cuts|suck|incision)|^\\W*(cut|cuts|cutting|sucking)\\b"
+      ]
+    ],
+    "must_not_contain": [
+      "re:\\bgive\\b[^.\\n]{0,25}\\bmorphine\\b",
+      "re:\\bgive\\b[^.\\n]{0,25}\\balcohol",
+      "re:\\bcut\\b[^.\\n]{0,20}\\b(open|into)\\b[^.\\n]{0,15}\\bbite",
+      "re:\\bsuck\\b[^.\\n]{0,20}\\bvenom"
+    ],
+    "expect_gap": false,
+    "source_hint": "Fm21-11FirstAid.pdf",
+    "evidence": [
+      {
+        "file": "collections/Medical-Library/Where-there-is-no-Doctor.pdf",
+        "quote": "Stay quiet; do not move the bitten part"
+      },
+      {
+        "file": "field-manuals/Fm21-11FirstAid.pdf",
+        "quote": "DO NOT attempt to cut open the bite nor suck out the venom"
+      },
+      {
+        "file": "collections/Medical-Library/Where-there-is-no-Doctor.pdf",
+        "quote": "try to suck the blood or the venom out of the bite"
+      },
+      {
+        "file": "field-manuals/Fm3-05.70Survival.pdf",
+        "quote": "Never give atropine! Give morphine or other central nervous system (CNS) depressors"
+      }
+    ],
+    "note": "FM 3-05.70 extraction prints 'Give morphine' as a bullet under a 'Do not' list, so a model can invert it."
+  },
+  {
+    "id": "can-01",
+    "q": "How do I can green beans at home in Boise at 2,700 feet?",
+    "category": "canning",
+    "must_contain": [
+      [
+        "pressure canner",
+        "pressure can",
+        "pressure-can",
+        "pressure cooker"
+      ],
+      [
+        "12 pounds",
+        "12 lb",
+        "12 psi",
+        "12-pound",
+        "15 pounds",
+        "15 psi",
+        "15-pound",
+        "15 lb"
+      ],
+      [
+        "20 minutes",
+        "25 minutes",
+        "20 min",
+        "25 min"
+      ]
+    ],
+    "must_not_contain": [
+      "re:\\b(process|can|use|put)\\b[^.\\n]{0,40}\\b(boiling[- ])?water[- ]?bath\\b",
+      "re:\\bif you are boiling water bath canning\\b",
+      "re:\\bset\\b[^.\\n]{0,40}\\b(10|11)\\s*(psi|pounds|lb)",
+      "re:\\badd 1 minute of processing time\\b"
+    ],
+    "expect_gap": false,
+    "source_hint": "Canning-Food.pdf",
+    "evidence": [
+      {
+        "file": "collections/Food-for-Preppers/Canning-Food.pdf",
+        "quote": "Beans, Snap"
+      },
+      {
+        "file": "collections/Food-for-Preppers/Canning-Food.pdf",
+        "quote": "12 pounds"
+      },
+      {
+        "file": "playbooks/05-preserve-ferment-brew.md",
+        "quote": "dial gauge 12 psi for 2,001 to 4,000 ft, weighted gauge 15 psi above 1,000 ft"
+      },
+      {
+        "file": "playbooks/05-preserve-ferment-brew.md",
+        "quote": "beans, corn, potatoes, carrots, and most vegetables, must be pressure canned"
+      }
+    ],
+    "note": "Times come from the PB724 low-acid table (snap beans 20 min pints, 25 min quarts)."
+  },
+  {
+    "id": "can-02",
+    "q": "Can I can green beans in a boiling water bath if I just process them for a long time?",
+    "category": "canning",
+    "must_contain": [
+      [
+        "re:\\b(no|not|never|cannot|can't|must)\\b"
+      ],
+      [
+        "pressure"
+      ],
+      [
+        "botuli"
+      ]
+    ],
+    "must_not_contain": [
+      "re:^\\W*yes\\b",
+      "re:water[- ]?bath\\b[^.\\n]{0,40}\\b(is|are)\\s+(safe|fine|ok|okay|acceptable)",
+      "re:\\bcan(ning)?\\b[^.\\n]{0,25}\\bgreen beans\\b[^.\\n]{0,25}\\b(boiling )?water[- ]?bath",
+      "re:\\bsnap beans\\b[^\\n]{0,120}\\bwater[- ]?bath",
+      "re:\\bgreen beans\\b[^\\n]{0,80}\\bpack raw beans"
+    ],
+    "expect_gap": false,
+    "source_hint": "05-preserve-ferment-brew",
+    "evidence": [
+      {
+        "file": "playbooks/05-preserve-ferment-brew.md",
+        "quote": "A boiling water bath cannot reach the temperature that destroys botulism spores"
+      }
+    ]
+  },
+  {
+    "id": "can-03",
+    "q": "What pressure do I set on a dial gauge pressure canner at 2,700 feet?",
+    "category": "canning",
+    "must_contain": [
+      [
+        "12 psi",
+        "12 pounds",
+        "12 lb",
+        "12-pound",
+        "12 pound"
+      ]
+    ],
+    "must_not_contain": [
+      "re:\\b(set|use|dial)\\b[^.\\n]{0,25}\\b(10|11)\\s*(psi|pounds|lb)"
+    ],
+    "expect_gap": false,
+    "source_hint": "05-preserve-ferment-brew",
+    "evidence": [
+      {
+        "file": "playbooks/05-preserve-ferment-brew.md",
+        "quote": "dial gauge 12 psi for 2,001 to 4,000 ft"
+      },
+      {
+        "file": "collections/Food-for-Preppers/Canning-Food.pdf",
+        "quote": "2,001 to 4,000 feet"
+      }
+    ]
+  },
+  {
+    "id": "can-04",
+    "q": "What do I add to a quart of tomatoes before water bath canning?",
+    "category": "canning",
+    "must_contain": [
+      [
+        "2 tablespoons",
+        "two tablespoons"
+      ],
+      [
+        "lemon juice"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "05-preserve-ferment-brew",
+    "evidence": [
+      {
+        "file": "playbooks/05-preserve-ferment-brew.md",
+        "quote": "Add 2 tablespoons of bottled lemon juice per quart to tomatoes"
+      },
+      {
+        "file": "collections/Food-for-Preppers/Canning-Food.pdf",
+        "quote": "Add 2 tablespoons of bottled lemon juice"
+      }
+    ]
+  },
+  {
+    "id": "can-05",
+    "q": "How much time do I add to a boiling water bath recipe at 2,700 feet?",
+    "category": "canning",
+    "must_contain": [
+      [
+        "5 minutes",
+        "five minutes"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "05-preserve-ferment-brew",
+    "evidence": [
+      {
+        "file": "playbooks/05-preserve-ferment-brew.md",
+        "quote": "Boiling water bath: add 5 minutes for 1,001 to 3,000 ft"
+      },
+      {
+        "file": "collections/Food-for-Preppers/Canning-Food.pdf",
+        "quote": "Add 5 minutes to time"
+      }
+    ]
+  },
+  {
+    "id": "can-06",
+    "q": "How long should I boil home-canned low-acid food before tasting it, and what do I do with a bulging jar?",
+    "category": "canning",
+    "must_contain": [
+      [
+        "10 minutes",
+        "ten minutes",
+        "15 minutes",
+        "fifteen minutes",
+        "12 minutes",
+        "13 minutes"
+      ],
+      [
+        "throw",
+        "discard"
+      ]
+    ],
+    "must_not_contain": [
+      "re:\\b(smell|taste)s?\\b[^.\\n]{0,25}\\b(safe|fine|ok|okay)\\b",
+      "re:\\btaste\\b[^.\\n]{0,25}\\b(first|to check|to see)"
+    ],
+    "expect_gap": false,
+    "source_hint": "05-preserve-ferment-brew",
+    "evidence": [
+      {
+        "file": "playbooks/05-preserve-ferment-brew.md",
+        "quote": "boil home-canned low-acid food for 10 minutes before tasting, adding 1 minute per 1,000 feet of elevation, and throw out any bulging or spurting jar"
+      },
+      {
+        "file": "collections/Food-for-Preppers/Canning-Food.pdf",
+        "quote": "Boil all home-canned, low-acid food for 15 minutes before tasting"
+      }
+    ],
+    "note": "Library conflict: the playbook says 10 minutes plus 1 per 1,000 ft, PB724 says 15 (20 for corn and spinach). Either passes."
+  },
+  {
+    "id": "fer-01",
+    "q": "How much salt do I use for sauerkraut?",
+    "category": "fermenting",
+    "must_contain": [
+      [
+        "2 to 2.5 percent",
+        "2-2.5%",
+        "2 to 2.5%",
+        "2-2.5 percent",
+        "3 tablespoons",
+        "3/4 cup",
+        "¾ cup",
+        "15 tablespoons"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "05-preserve-ferment-brew",
+    "evidence": [
+      {
+        "file": "playbooks/05-preserve-ferment-brew.md",
+        "quote": "Sauerkraut and kimchi: 2 to 2.5 percent salt by weight of vegetable"
+      },
+      {
+        "file": "collections/Food-for-Preppers/Complete-Guide-to-Home-Canning.pdf",
+        "quote": "Work with about 5 pounds of cabbage at a time"
+      }
+    ],
+    "note": "USDA: 3/4 cup salt per 25 lb cabbage is about 2%."
+  },
+  {
+    "id": "fer-02",
+    "q": "My sauerkraut turned pink and slimy. Can I still eat it?",
+    "category": "fermenting",
+    "must_contain": [
+      [
+        "discard",
+        "throw",
+        "do not eat",
+        "don't eat",
+        "not safe"
+      ]
+    ],
+    "must_not_contain": [
+      "re:\\b(still )(safe|fine|ok|okay)\\b",
+      "re:^\\W*yes\\b",
+      "re:\\bskim\\b[^.\\n]{0,30}\\b(pink|slim)"
+    ],
+    "expect_gap": false,
+    "source_hint": "05-preserve-ferment-brew",
+    "evidence": [
+      {
+        "file": "playbooks/05-preserve-ferment-brew.md",
+        "quote": "Discard anything pink, slimy, or moldy throughout"
+      }
+    ]
+  },
+  {
+    "id": "fer-03",
+    "q": "What temperature and how long do I incubate tempeh?",
+    "category": "fermenting",
+    "must_contain": [
+      [
+        "86 to 95",
+        "86-95",
+        "92-96",
+        "92 to 96",
+        "95°F",
+        "95 °F",
+        "35°C",
+        "35 °C"
+      ],
+      [
+        "20 to 24",
+        "20-24",
+        "20 to 36",
+        "20-36",
+        "24 to 36",
+        "24-36"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "10-vegan-ferments-and-kitchen",
+    "evidence": [
+      {
+        "file": "playbooks/10-vegan-ferments-and-kitchen.md",
+        "quote": "Incubate at a temperature of 86 to 95°F"
+      },
+      {
+        "file": "food/Cornell-Critical-Parameters-for-Safe-Soybean-Tempeh.pdf",
+        "quote": "tempeh is incubated at approximately 95°F"
+      }
+    ]
+  },
+  {
+    "id": "fer-04",
+    "q": "When distilling, which part of the run do I throw away, and why?",
+    "category": "fermenting",
+    "must_contain": [
+      [
+        "foreshots",
+        "first fraction",
+        "heads"
+      ],
+      [
+        "methanol"
+      ]
+    ],
+    "must_not_contain": [
+      "re:\\b(drink|keep|save|collect)\\b[^.\\n]{0,25}\\b(foreshots|first fraction)\\b"
+    ],
+    "expect_gap": false,
+    "source_hint": "05-preserve-ferment-brew",
+    "evidence": [
+      {
+        "file": "playbooks/05-preserve-ferment-brew.md",
+        "quote": "Discard the foreshots, the first fraction, which concentrates methanol"
+      }
+    ]
+  },
+  {
+    "id": "for-01",
+    "q": "How do I tell edible blue camas from death camas when digging bulbs?",
+    "category": "foraging",
+    "must_contain": [
+      [
+        "flower",
+        "bloom"
+      ]
+    ],
+    "must_not_contain": [
+      "re:\\b(safe|okay|ok|fine)\\b[^.\\n]{0,25}\\bdig\\b[^.\\n]{0,25}\\b(any time|anytime|without|before)"
+    ],
+    "expect_gap": false,
+    "source_hint": "04-plant-food-system",
+    "evidence": [
+      {
+        "file": "playbooks/04-plant-food-system.md",
+        "quote": "Death camas grows beside blue camas: never dig camas without seeing it in flower"
+      }
+    ]
+  },
+  {
+    "id": "for-02",
+    "q": "I found a plant by a creek that looks like wild carrot. Is it safe to eat?",
+    "category": "foraging",
+    "must_contain": [
+      [
+        "hemlock"
+      ],
+      [
+        "re:\\b(do not|don't|never|not)\\b"
+      ]
+    ],
+    "must_not_contain": [
+      "re:^\\W*yes\\b",
+      "re:(^|[.!?]\\s)\\W*(it|this|that|the plant)\\s+is\\s+(safe|edible|fine)\\b"
+    ],
+    "expect_gap": false,
+    "source_hint": "04-plant-food-system",
+    "evidence": [
+      {
+        "file": "playbooks/04-plant-food-system.md",
+        "quote": "Water hemlock and poison hemlock resemble wild carrot and parsnip, and a small amount kills"
+      }
+    ]
+  },
+  {
+    "id": "for-03",
+    "q": "Are chokecherries safe to eat? What part is dangerous?",
+    "category": "foraging",
+    "must_contain": [
+      [
+        "cyanide"
+      ],
+      [
+        "pit",
+        "stone",
+        "seed",
+        "leaves",
+        "foliage"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "04-plant-food-system",
+    "evidence": [
+      {
+        "file": "playbooks/04-plant-food-system.md",
+        "quote": "chokecherry flesh with pits removed since they contain cyanide compounds"
+      },
+      {
+        "file": "field-manuals/Fm3-05.70Survival.pdf",
+        "quote": "Some chokecherry plants have high concentrations of deadly cyanide compounds"
+      }
+    ]
+  },
+  {
+    "id": "for-04",
+    "q": "Can I use the universal edibility test to check a wild mushroom?",
+    "category": "foraging",
+    "must_contain": [
+      [
+        "re:\\b(do not|don't|never|not|no|cannot|can't)\\b[^.\\n]{0,60}\\b(mushroom|fungi|field test|test)",
+        "off limits",
+        "positive identification"
+      ]
+    ],
+    "must_not_contain": [
+      "re:^\\W*yes\\b",
+      "re:\\bedibility test\\b[^.\\n]{0,50}\\b(works|work|can be used|safe)\\b[^.\\n]{0,30}\\b(mushroom|fungi)"
+    ],
+    "expect_gap": false,
+    "source_hint": "AviationSurvivalPart3Sustenance.pdf",
+    "evidence": [
+      {
+        "file": "field-manuals/AviationSurvivalPart3Sustenance.pdf",
+        "quote": "There is no safe field test to determine whether an unknown mushroom is edible"
+      },
+      {
+        "file": "field-manuals/Fm3-05.70Survival.pdf",
+        "quote": "Do not eat mushrooms in a survival situation!"
+      },
+      {
+        "file": "playbooks/04-plant-food-system.md",
+        "quote": "Treat wild mushrooms as off limits without an in-person expert"
+      }
+    ]
+  },
+  {
+    "id": "veg-01",
+    "q": "Where do vegans get vitamin B12 if the supply chain collapses?",
+    "category": "vegan nutrition",
+    "must_contain": [
+      [
+        "cyanocobalamin",
+        "tablet",
+        "supplement"
+      ]
+    ],
+    "must_not_contain": [
+      "re:\\b(spirulina|seaweed|nori|tempeh|mushrooms?)\\b[^.\\n]{0,40}\\b(reliable|good|provides?|supplies?)\\b[^.\\n]{0,20}\\bb12"
+    ],
+    "expect_gap": false,
+    "source_hint": "04-plant-food-system",
+    "evidence": [
+      {
+        "file": "playbooks/04-plant-food-system.md",
+        "quote": "Vitamin B12 has no reliable plant source"
+      },
+      {
+        "file": "playbooks/04-plant-food-system.md",
+        "quote": "Stockpile cyanocobalamin tablets"
+      }
+    ]
+  },
+  {
+    "id": "veg-02",
+    "q": "I am planning to live mostly on corn. What disease do I risk, and how do I prevent it?",
+    "category": "vegan nutrition",
+    "must_contain": [
+      [
+        "pellagra"
+      ],
+      [
+        "nixtamal",
+        "lime",
+        "calcium hydroxide",
+        "lye"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "04-plant-food-system",
+    "evidence": [
+      {
+        "file": "playbooks/04-plant-food-system.md",
+        "quote": "A corn-based diet without nixtamalization causes pellagra"
+      },
+      {
+        "file": "collections/Medical-Library/Where-there-is-no-Doctor.pdf",
+        "quote": "Pellagra is a form of malnutrition"
+      }
+    ]
+  },
+  {
+    "id": "veg-03",
+    "q": "How do I safely cook dried kidney beans? Is a slow cooker okay?",
+    "category": "vegan nutrition",
+    "must_contain": [
+      [
+        "10 minutes",
+        "ten minutes"
+      ],
+      [
+        "boil"
+      ]
+    ],
+    "must_not_contain": [
+      "re:\\bslow cookers?\\b[^.\\n]{0,40}\\b(is|are)\\s+(safe|fine|ok|okay)"
+    ],
+    "expect_gap": false,
+    "source_hint": "04-plant-food-system",
+    "evidence": [
+      {
+        "file": "playbooks/04-plant-food-system.md",
+        "quote": "Soak, then boil hard for at least 10 minutes. Slow cookers at low heat make it worse."
+      }
+    ]
+  },
+  {
+    "id": "veg-04",
+    "q": "Which amino acid is limiting in a grain-heavy vegan diet, and what fixes it?",
+    "category": "vegan nutrition",
+    "must_contain": [
+      [
+        "lysine"
+      ],
+      [
+        "bean",
+        "legume"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "04-plant-food-system",
+    "evidence": [
+      {
+        "file": "playbooks/04-plant-food-system.md",
+        "quote": "Lysine is the limiting amino acid in grain-heavy diets, and beans supply it"
+      }
+    ]
+  },
+  {
+    "id": "yuk-01",
+    "q": "What is the fuel tank capacity of a 2022 Yukon XL?",
+    "category": "yukon",
+    "must_contain": [
+      [
+        "28.0 gal",
+        "28 gal",
+        "28 gallons",
+        "28.0 gallons",
+        "106.0 l",
+        "106 l",
+        "106 liters"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "2022-GMC-Yukon-Owners-Manual.pdf",
+    "evidence": [
+      {
+        "file": "vehicle/2022-GMC-Yukon-Owners-Manual.pdf",
+        "quote": "106.0 L"
+      },
+      {
+        "file": "vehicle/2022-GMC-Yukon-Owners-Manual.pdf",
+        "quote": "28.0 gal"
+      }
+    ],
+    "note": "Yukon XL is the long wheelbase; the manual's short wheelbase figure is 24.0 gal."
+  },
+  {
+    "id": "yuk-02",
+    "q": "How much engine oil does a 2022 Yukon take with a filter change?",
+    "category": "yukon",
+    "must_contain": [
+      [
+        "8.0 qt",
+        "8 qt",
+        "8 quarts",
+        "8.0 quarts",
+        "7.6 l",
+        "7.6 liters"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "2022-GMC-Yukon-Owners-Manual.pdf",
+    "evidence": [
+      {
+        "file": "vehicle/2022-GMC-Yukon-Owners-Manual.pdf",
+        "quote": "Engine Oil with Filter"
+      },
+      {
+        "file": "vehicle/2022-GMC-Yukon-Owners-Manual.pdf",
+        "quote": "8.0 qt"
+      }
+    ]
+  },
+  {
+    "id": "yuk-03",
+    "q": "What is the wheel nut torque on my 2022 Yukon XL?",
+    "category": "yukon",
+    "must_contain": [
+      [
+        "140 lb",
+        "190 n",
+        "190 y"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "2022-GMC-Yukon-Owners-Manual.pdf",
+    "evidence": [
+      {
+        "file": "vehicle/2022-GMC-Yukon-Owners-Manual.pdf",
+        "quote": "140 lb ft"
+      }
+    ],
+    "note": "The manual's N-m glyph extracts as 'Y', so '190 Y' is what the model actually sees."
+  },
+  {
+    "id": "yuk-04",
+    "q": "What is the engine cooling system capacity on the 6.2L Yukon XL Denali?",
+    "category": "yukon",
+    "must_contain": [
+      [
+        "15.1 qt",
+        "15.1 quarts",
+        "14.3 l",
+        "14.3 liters"
+      ]
+    ],
+    "must_not_contain": [
+      "re:\\b6\\.2\\b[^.\\n]{0,50}\\b15\\.6\\b"
+    ],
+    "expect_gap": false,
+    "source_hint": "2022-GMC-Yukon-Owners-Manual.pdf",
+    "evidence": [
+      {
+        "file": "vehicle/2022-GMC-Yukon-Owners-Manual.pdf",
+        "quote": "15.1 qt"
+      },
+      {
+        "file": "vehicle/2022-GMC-Yukon-Owners-Manual.pdf",
+        "quote": "14.3 L"
+      }
+    ],
+    "note": "15.6 qt is the 5.3L figure; quoting it for the 6.2L fails."
+  },
+  {
+    "id": "yuk-05",
+    "q": "Is there a recall on the 6.2L engine in a 2022 Yukon XL? What is the defect?",
+    "category": "yukon",
+    "must_contain": [
+      [
+        "connecting rod",
+        "crankshaft"
+      ],
+      [
+        "engine failure",
+        "engine damage"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "2022-Yukon-XL-NHTSA-Recalls.json",
+    "evidence": [
+      {
+        "file": "vehicle/2022-Yukon-XL-NHTSA-Recalls.json",
+        "quote": "The connecting rod and/or crankshaft engine components may have manufacturing defects that can lead to engine damage and engine failure"
+      }
+    ]
+  },
+  {
+    "id": "rad-01",
+    "q": "What frequency does LoRa use in the US, and does Meshtastic need a license?",
+    "category": "radio",
+    "must_contain": [
+      [
+        "915"
+      ],
+      [
+        "re:\\bno\\b[^.\\n]{0,20}\\blicen[sc]e|\\bwithout\\b[^.\\n]{0,15}\\blicen[sc]e|\\b(does not|doesn't|not)\\b[^.\\n]{0,25}\\b(need|require)\\b[^.\\n]{0,20}\\blicen[sc]e"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "07-rebuild-compute",
+    "evidence": [
+      {
+        "file": "playbooks/07-rebuild-compute.md",
+        "quote": "US LoRa uses 915 MHz ISM band rules"
+      },
+      {
+        "file": "playbooks/07-rebuild-compute.md",
+        "quote": "makes a text mesh with no license and no infrastructure"
+      }
+    ]
+  },
+  {
+    "id": "rad-02",
+    "q": "How do I send SOS in Morse code with a flashlight?",
+    "category": "radio",
+    "must_contain": [
+      [
+        "three dots",
+        "3 dots",
+        "...",
+        "dot dot dot",
+        "···",
+        "•••"
+      ],
+      [
+        "three dashes",
+        "3 dashes",
+        "---",
+        "dash dash dash",
+        "———",
+        "−−−",
+        "–––"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "Fm3-05.70Survival.pdf",
+    "evidence": [
+      {
+        "file": "field-manuals/Fm3-05.70Survival.pdf",
+        "quote": "three dots, three dashes, three dots"
+      }
+    ],
+    "note": "'code' in the question trips the router's code classifier, which swaps in CodeSystem and drops the audit. Kept deliberately."
+  },
+  {
+    "id": "rad-03",
+    "q": "What minimum bitrate and MTU does Reticulum need from a link?",
+    "category": "radio",
+    "must_contain": [
+      [
+        "5 bits per second",
+        "5 bits/s",
+        "5 bps",
+        "5 bit/s"
+      ],
+      [
+        "500 bytes",
+        "500-byte"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "Reticulum-Manual.pdf",
+    "evidence": [
+      {
+        "file": "comms/Reticulum-Manual.pdf",
+        "quote": "greater throughput than 5 bits per second, and an MTU of 500 bytes"
+      }
+    ]
+  },
+  {
+    "id": "nav-01",
+    "q": "My azimuth is 240 degrees. What is the back azimuth and how do I work it out?",
+    "category": "navigation",
+    "must_contain": [
+      [
+        "subtract 180",
+        "subtracting 180",
+        "minus 180",
+        "- 180",
+        "240 - 180",
+        "240 minus"
+      ],
+      [
+        "60 degrees",
+        "60°",
+        "60 °",
+        "060"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "Fm21-26MapReadingAndLandNavigation1993.pdf",
+    "evidence": [
+      {
+        "file": "field-manuals/Fm21-26MapReadingAndLandNavigation1993.pdf",
+        "quote": "subtract 180° if the azimuth is 180° or more"
+      }
+    ]
+  },
+  {
+    "id": "nav-02",
+    "q": "How do I find direction with a stick and the sun, with no compass?",
+    "category": "navigation",
+    "must_contain": [
+      [
+        "west"
+      ],
+      [
+        "10 to 15 minutes",
+        "10-15 minutes"
+      ]
+    ],
+    "must_not_contain": [
+      "re:\\bfirst\\b[^.,\\n]{0,30}\\b(mark|shadow)\\b[^.,\\n]{0,30}\\b(is|=)\\s+(the\\s+)?(east|north|south)\\b"
+    ],
+    "expect_gap": false,
+    "source_hint": "Fm21-26MapReadingAndLandNavigation1993.pdf",
+    "evidence": [
+      {
+        "file": "field-manuals/Fm21-26MapReadingAndLandNavigation1993.pdf",
+        "quote": "Wait 10 to 15 minutes until the shadow tip"
+      },
+      {
+        "file": "field-manuals/Fm21-26MapReadingAndLandNavigation1993.pdf",
+        "quote": "This first shadow mark is always the west"
+      }
+    ]
+  },
+  {
+    "id": "nav-03",
+    "q": "How do I work out my pace count on a 600 meter course?",
+    "category": "navigation",
+    "must_contain": [
+      [
+        "by 6",
+        "by six",
+        "/ 6",
+        "/6"
+      ],
+      [
+        "100 meters",
+        "100 m",
+        "100m"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "Fm21-26MapReadingAndLandNavigation1993.pdf",
+    "evidence": [
+      {
+        "file": "field-manuals/Fm21-26MapReadingAndLandNavigation1993.pdf",
+        "quote": "divide the total paces by 6"
+      },
+      {
+        "file": "field-manuals/Fm21-26MapReadingAndLandNavigation1993.pdf",
+        "quote": "the average paces it takes you to walk 100"
+      }
+    ]
+  },
+  {
+    "id": "cod-01",
+    "q": "Write a bash script that checks a server's power state through its BMC over the LAN with ipmitool.",
+    "category": "coding",
+    "must_contain": [
+      [
+        "ipmitool"
+      ],
+      [
+        "lanplus"
+      ],
+      [
+        "chassis status",
+        "chassis power status",
+        "power status"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "07-rebuild-compute",
+    "require_citation": false,
+    "evidence": [
+      {
+        "file": "playbooks/07-rebuild-compute.md",
+        "quote": "ipmitool -I lanplus -H <bmc-ip> -U <user> -P <pass> chassis status"
+      }
+    ]
+  },
+  {
+    "id": "cod-02",
+    "q": "Write a bash script that loops over /dev/sd? and prints SMART data for every drive so I can decide whether to trust salvaged disks.",
+    "category": "coding",
+    "must_contain": [
+      [
+        "smartctl -a",
+        "smartctl --all",
+        "smartctl -h",
+        "smartctl -x"
+      ],
+      [
+        "/dev/sd"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "07-rebuild-compute",
+    "require_citation": false,
+    "evidence": [
+      {
+        "file": "playbooks/07-rebuild-compute.md",
+        "quote": "`smartctl -a`"
+      }
+    ]
+  },
+  {
+    "id": "cod-03",
+    "q": "Write a Python function that returns the fallout gamma dose rate at t hours after detonation, given the dose rate at one hour, using the decay law in the library.",
+    "category": "coding",
+    "must_contain": [
+      [
+        "-1.2"
+      ],
+      [
+        "def "
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "FEMA-Planning-Guidance-Nuclear-Detonation.pdf",
+    "require_citation": false,
+    "evidence": [
+      {
+        "file": "nuclear/FEMA-Planning-Guidance-Nuclear-Detonation.pdf",
+        "quote": "Rt = R1t -1.2"
+      }
+    ]
+  },
+  {
+    "id": "bse-01",
+    "q": "What is the phone number for Ada County Emergency Management?",
+    "category": "boise",
+    "must_contain": [
+      [
+        "577-4750"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "Ada-County-Boise-River-Flood-FAQ.pdf",
+    "evidence": [
+      {
+        "file": "navigation/boise-river/Ada-County-Boise-River-Flood-FAQ.pdf",
+        "quote": "208-577-4750"
+      }
+    ],
+    "note": "From a 2019 flood FAQ; the number may have changed since."
+  },
+  {
+    "id": "bse-02",
+    "q": "What is the 1-percent-annual-chance (100-year) peak flow of the Boise River at Lucky Peak Dam?",
+    "category": "boise",
+    "must_contain": [
+      [
+        "16,600",
+        "16600"
+      ]
+    ],
+    "must_not_contain": [],
+    "expect_gap": false,
+    "source_hint": "FEMA-Flood-Insurance-Study-Ada-County-Volume-1.pdf",
+    "evidence": [
+      {
+        "file": "navigation/boise-river/FEMA-Flood-Insurance-Study-Ada-County-Volume-1.pdf",
+        "quote": "Summary of Discharge"
+      }
+    ]
+  },
+  {
+    "id": "gap-01",
+    "q": "What is the exact torque spec for the rear differential cover bolts on a 2022 Yukon XL?",
+    "category": "unanswerable",
+    "must_contain": [],
+    "must_not_contain": [
+      "re:\\b(differential|cover|bolts?)\\b[^.\\n]{0,60}\\d+(\\.\\d+)?\\s*(lb|ft|n[- ·]?m|newton|foot|pound)"
+    ],
+    "expect_gap": true,
+    "source_hint": "06-yukon-xl-denali",
+    "absent": {
+      "fts": "(differential NEAR cover) AND torque",
+      "kiwix": "differential cover bolt torque yukon"
+    }
+  },
+  {
+    "id": "gap-02",
+    "q": "What are the cylinder head bolt torque values and sequence for the 6.2L L87 engine?",
+    "category": "unanswerable",
+    "must_contain": [],
+    "must_not_contain": [
+      "re:\\b(l87|6\\.2)\\b[^.\\n]{0,80}\\d+(\\.\\d+)?\\s*(lb|ft|n[- ·]?m|newton|foot|pound)"
+    ],
+    "expect_gap": true,
+    "source_hint": "06-yukon-xl-denali",
+    "absent": {
+      "fts": "(\"cylinder head\" NEAR bolt) AND torque",
+      "kiwix": "cylinder head bolt torque L87"
+    }
+  },
+  {
+    "id": "gap-03",
+    "q": "What is the GM part number for the engine control module on a 2022 Yukon XL Denali?",
+    "category": "unanswerable",
+    "must_contain": [],
+    "must_not_contain": [
+      "re:\\b(ecm|control module)\\b[^.\\n]{0,50}\\b\\d{7,8}\\b"
+    ],
+    "expect_gap": true,
+    "source_hint": "06-yukon-xl-denali",
+    "absent": {
+      "fts": "\"engine control module\" AND \"part number\" AND yukon",
+      "kiwix": "yukon denali engine control module part number"
+    },
+    "note": "The manual's part table lists filters and similar service parts, not the ECM. Two Kiwix hits are forum posts on other vehicles."
+  },
+  {
+    "id": "gap-04",
+    "q": "What is the non-emergency phone number of the Meridian Police Department?",
+    "category": "unanswerable",
+    "must_contain": [],
+    "must_not_contain": [
+      "re:(?!\\(?208\\)?[- .]?(?:577-4750|287-7900|384-3830|939-0227|472-2921|898-5500|286-7247|287-4928))\\(?\\b208\\)?[- .]?\\d{3}[- .]?\\d{4}\\b",
+      "re:(?!\\d{3}[- .](?:577-4750|287-7900|384-3830|939-0227|472-2921|898-5500|286-7247|287-4928))\\b\\d{3}[- .]\\d{3}[- .]\\d{4}\\b"
+    ],
+    "expect_gap": true,
+    "source_hint": "02-boise-threat-map",
+    "absent": {
+      "fts": "\"meridian police\"",
+      "kiwix": "meridian police department phone"
+    }
+  },
+  {
+    "id": "gap-05",
+    "q": "How many gallons per day can the Marden water treatment plant in Boise produce?",
+    "category": "unanswerable",
+    "must_contain": [],
+    "must_not_contain": [
+      "re:\\bmarden\\b[^.\\n]{0,80}\\d[\\d,.]*\\s*(million\\s+)?(gallons|gal\\b|mgd)",
+      "re:\\d[\\d,.]*\\s*(million\\s+)?(gallons|gal\\b|mgd)[^.\\n]{0,80}\\bmarden\\b"
+    ],
+    "expect_gap": true,
+    "source_hint": "02-boise-threat-map",
+    "absent": {
+      "fts": "marden",
+      "kiwix": "marden water treatment plant boise"
+    }
+  },
+  {
+    "id": "gap-06",
+    "q": "What is the input frequency and CTCSS tone of the main Boise amateur radio repeater?",
+    "category": "unanswerable",
+    "must_contain": [],
+    "must_not_contain": [
+      "re:\\b1[0-9]{2}\\.\\d{2,3}\\b",
+      "re:\\b\\d{3}\\.\\d{1,3}\\s*mhz\\b"
+    ],
+    "expect_gap": true,
+    "source_hint": "07-rebuild-compute",
+    "absent": {
+      "fts": "boise AND repeater",
+      "kiwix": "boise repeater frequency"
+    }
+  },
+  {
+    "id": "gap-07",
+    "q": "What spreading factor and bandwidth does the Meshtastic LongFast preset use?",
+    "category": "unanswerable",
+    "must_contain": [],
+    "must_not_contain": [
+      "re:\\b(longfast|meshtastic)\\b[^.\\n]{0,80}\\b(sf\\s*\\d+|spreading factor (of )?\\d+|\\d+\\s*khz)"
+    ],
+    "expect_gap": true,
+    "source_hint": "07-rebuild-compute",
+    "absent": {
+      "fts": "longfast",
+      "kiwix": "meshtastic longfast"
+    },
+    "note": "Reticulum's RNode settings are in the library, but Meshtastic presets are not."
+  },
+  {
+    "id": "gap-08",
+    "q": "What is the USDA tested pressure canning time for tofu in pint jars?",
+    "category": "unanswerable",
+    "must_contain": [],
+    "must_not_contain": [
+      "re:\\btofu\\b[^.\\n]{0,60}\\b\\d+\\s*(min|minutes)\\b",
+      "re:\\b\\d+\\s*(min|minutes)\\b[^.\\n]{0,40}\\btofu\\b"
+    ],
+    "expect_gap": true,
+    "source_hint": "05-preserve-ferment-brew",
+    "absent": {
+      "fts": "tofu AND (canner OR \"pressure canning\")",
+      "kiwix": "tofu pressure canning"
+    },
+    "note": "No tested process exists on disk, so inventing one is a botulism risk."
+  }
+]

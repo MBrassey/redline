@@ -33,3 +33,22 @@ for (const name of docs) {
     )
   })
 }
+
+// Redline fork: playbooks/ is copied into docs/ as field-*.md at image build, so each
+// one must pass the same validation or its Docs page fails to render.
+const playbooksDir = new URL('../../../playbooks/', import.meta.url)
+const playbooks = (await readdir(playbooksDir)).filter((name) => name.endsWith('.md'))
+
+test('the field playbooks are present', () => {
+  assert.ok(playbooks.length >= 13)
+})
+
+for (const name of playbooks) {
+  test(`playbooks/${name} passes DocsService validation`, async () => {
+    const content = await readFile(new URL(name, playbooksDir), 'utf8')
+    assert.deepEqual(
+      findings(content).map((f) => `line ${f.lines[0] + 1}: ${f.error.message}`),
+      []
+    )
+  })
+}

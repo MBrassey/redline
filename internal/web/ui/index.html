@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redline</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23101214'/><path d='M0 11h16' stroke='%23e5432d' stroke-width='2'/></svg>">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<style>
+:root{--bg:#101214;--panel:#181b1e;--line:#2c3136;--text:#e8e6e1;--dim:#9a9c9b;--accent:#e5432d;--accent-ink:#fff;--warn:#e0a526;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-mode="day"]{--bg:#f6f4ef;--panel:#fff;--line:#d9d5cc;--text:#1a1c1e;--dim:#62625e;--accent:#c22f1b}
+:root[data-mode="night"]{--bg:#000;--panel:#0d0000;--line:#3a0000;--text:#d33;--dim:#932222;--accent:#f33;--accent-ink:#000;--warn:#d33}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.5 var(--sans);display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:4px;padding:0 12px;height:48px;border-bottom:1px solid var(--line);flex:none;background:var(--panel)}
+.brand{font:700 14px var(--mono);letter-spacing:.14em;margin-right:12px;border-bottom:2px solid var(--accent)}
+nav{display:flex;gap:2px;flex:1;min-width:0}
+nav button,.ghost{background:none;border:0;color:var(--dim);font:inherit;font-size:14px;padding:8px 10px;cursor:pointer;border-radius:3px}
+nav button[aria-selected=true]{color:var(--text);box-shadow:inset 0 -2px var(--accent)}
+.ghost:hover,nav button:hover{color:var(--text)}
+main{flex:1;min-height:0;position:relative}
+section{position:absolute;inset:0;display:none}
+section.on{display:flex}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+input,select,textarea{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:3px;font:inherit;padding:8px 10px;min-width:0}
+.primary{background:var(--accent);color:var(--accent-ink);border:0;border-radius:3px;font:600 15px var(--sans);padding:9px 16px;cursor:pointer}
+.primary:disabled{opacity:.5;cursor:wait}
+.small{font-size:13px;padding:5px 8px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:3px;cursor:pointer}
+.small[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+#ask{flex-direction:column}
+#log{flex:1;overflow:auto;padding:20px 16px}
+.wrap{max-width:780px;margin:0 auto}
+.turn{margin-bottom:28px}
+.q{font-weight:600;font-size:18px;margin:0 0 8px}
+.route{font:12px var(--mono);color:var(--dim);margin-bottom:10px;min-height:16px}
+.a{white-space:pre-wrap;overflow-wrap:anywhere}
+.a a{color:var(--accent);text-decoration:none;font:600 13px var(--mono)}
+.err{color:var(--warn);font-size:14px;margin-top:8px}
+.srcs{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+.srcs details{font-size:14px;padding:3px 0}
+.srcs summary{cursor:pointer;color:var(--dim)}
+.srcs p{margin:6px 0 8px;color:var(--dim);font-size:13px}
+.srcs a{color:var(--accent)}
+#composer{border-top:1px solid var(--line);padding:10px 16px;background:var(--panel);flex:none}
+#composer form{display:flex;gap:8px;max-width:780px;margin:0 auto}
+#composer textarea{flex:1;resize:none;height:44px}
+#composer select{max-width:120px}
+.empty h1{font-size:26px;line-height:1.2;margin:24px 0 8px}
+.empty p{color:var(--dim);margin:0 0 16px}
+.seeds{display:flex;flex-wrap:wrap;gap:6px}
+.seeds button{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:7px 10px;border-radius:3px;font-size:14px;cursor:pointer;text-align:left}
+.seeds button:hover{border-color:var(--accent)}
+#lib iframe{flex:1;border:0;background:#fff}
+#map{flex-direction:row}
+#mapview{flex:1;min-width:0;background:var(--bg)}
+#tools{width:320px;flex:none;border-left:1px solid var(--line);background:var(--panel);overflow:auto;padding:12px;font-size:14px}
+#tools h2{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:16px 0 6px}
+#tools h2:first-child{margin-top:0}
+.row{display:flex;gap:6px;margin-bottom:6px;align-items:center}
+.row input{flex:1;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.readout{font:13px/1.45 var(--mono);white-space:pre-wrap}
+.hit{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--text);padding:6px 2px;font:inherit;font-size:13px;cursor:pointer}
+.hit b{font-weight:600}
+.hit span{color:var(--dim);display:block;font:12px var(--mono)}
+.note{color:var(--dim);font-size:12px;margin:4px 0}
+.none{padding:32px;color:var(--dim);max-width:520px}
+#sys{overflow:auto;padding:20px 16px;display:none}
+#sys.on{display:block}
+#sys h2{font-size:16px;margin:24px 0 8px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+th,td{padding:7px 10px 7px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+td.n{font-family:var(--mono);text-align:right}
+.tag{font:11px var(--mono);border:1px solid var(--line);padding:1px 5px;border-radius:2px;color:var(--dim)}
+.tag.live{color:var(--accent);border-color:var(--accent)}
+@media(max-width:760px){#map{flex-direction:column}#tools{width:auto;height:44%;border-left:0;border-top:1px solid var(--line)}.brand{margin-right:4px}nav button{padding:8px 7px}}
+@media(prefers-reduced-motion:no-preference){.a{transition:color .1s}}
+</style>
+</head>
+<body>
+<header>
+  <span class="brand">REDLINE</span>
+  <nav role="tablist">
+    <button role="tab" data-t="ask" aria-selected="true">Ask</button>
+    <button role="tab" data-t="lib" aria-selected="false">Library</button>
+    <button role="tab" data-t="map" aria-selected="false">Map</button>
+    <button role="tab" data-t="sys" aria-selected="false">System</button>
+  </nav>
+  <button class="ghost" id="mode" title="Cycle day, dark, and red night vision">Dark</button>
+</header>
+<main>
+  <section id="ask" class="on">
+    <div id="log"><div class="wrap" id="turns">
+      <div class="empty" id="empty">
+        <h1>No network needed. Ask anything.</h1>
+        <p>Answers come from the library on this drive, with sources you can open and check.</p>
+        <div class="seeds" id="seeds"></div>
+      </div>
+    </div></div>
+    <div id="composer"><form id="f">
+      <textarea id="q" aria-label="Question" placeholder="What do you need to know?" rows="1"></textarea>
+      <select id="model" aria-label="Model mode">
+        <option value="auto">Auto</option><option value="auto:fast">Fast</option><option value="auto:deep">Deep</option>
+      </select>
+      <button class="primary" id="go">Ask</button>
+    </form></div>
+  </section>
+
+  <section id="lib"><iframe id="kiwix" title="Library" src="about:blank"></iframe></section>
+
+  <section id="map">
+    <div id="mapview"></div>
+    <div id="tools">
+      <h2>Find</h2>
+      <div class="row"><input id="ps" aria-label="Find address or place" placeholder="Address or place"><button class="small" id="psgo">Go</button></div>
+      <div id="hits"></div>
+      <h2>Position</h2>
+      <div class="row"><input id="lat" aria-label="Latitude" placeholder="Lat"><input id="lon" aria-label="Longitude" placeholder="Lon"></div>
+      <div class="row"><button class="small" id="setpos" aria-pressed="false">Tap map to set</button><button class="small" id="usell">Use coordinates</button></div>
+      <div class="readout" id="posout">Position not set.</div>
+      <h2>Target</h2>
+      <p class="note">Tap the map to get true and magnetic bearing and distance from your position.</p>
+      <div class="readout" id="tgtout"></div>
+      <h2>Compass setup</h2>
+      <div class="row"><label for="decl" style="flex:none">Declination °E</label><input id="decl" value="12"></div>
+      <p class="note">12°E is an approximate value for Boise. Use the figure printed on your local map where possible.</p>
+      <h2>Fix position by bearings</h2>
+      <p class="note">Take magnetic bearings to two landmarks you can see and find on the map.</p>
+      <div class="row"><button class="small" id="lm1">Tap landmark 1</button><input id="b1" aria-label="Magnetic bearing to landmark 1" placeholder="Bearing °"></div>
+      <div class="row"><button class="small" id="lm2">Tap landmark 2</button><input id="b2" aria-label="Magnetic bearing to landmark 2" placeholder="Bearing °"></div>
+      <div class="row"><button class="small" id="fix">Compute fix</button></div>
+      <div class="readout" id="fixout"></div>
+      <h2>Sun and stars</h2>
+      <div class="row"><input id="when" type="datetime-local" aria-label="Date and time"></div>
+      <div class="row"><button class="small" id="sun">Sun bearing here</button></div>
+      <div class="readout" id="sunout"></div>
+      <p class="note">Polaris sits within about 1° of true north. Its height above the horizon, in degrees, is your latitude.</p>
+      <h2>Nearby</h2>
+      <div class="chips" id="cats"></div>
+      <div id="near"></div>
+      <h2>Layers</h2>
+      <div class="chips"><button class="small" id="tcontour" aria-pressed="true">Contours</button><button class="small" id="thill" aria-pressed="true">Relief</button></div>
+    </div>
+  </section>
+
+  <section id="sys"><div class="wrap" id="sysout">Loading.</div></section>
+</main>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="vendor/maplibre-contour.js"></script>
+<script src="vendor/basemaps.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

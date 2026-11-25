@@ -28,18 +28,18 @@ export class DocsService {
 
     for (const item of contents) {
       if (item.type === 'file' && item.name.endsWith('.md')) {
-        const cleaned = this.prettify(item.name)
+        const slug = item.name.replace(/\.md$/, '')
         files.push({
-          title: cleaned,
-          slug: item.name.replace(/\.md$/, ''),
+          title: (await this.fieldTitle(slug)) ?? this.prettify(item.name),
+          slug,
         })
       }
     }
 
     return files.sort((a, b) => {
-      const orderA = DocsService.DOC_ORDER[a.slug] ?? 999
-      const orderB = DocsService.DOC_ORDER[b.slug] ?? 999
-      return orderA - orderB
+      const orderA = this.order(a.slug)
+      const orderB = this.order(b.slug)
+      return orderA - orderB || a.slug.localeCompare(b.slug)
     })
   }
 
@@ -95,6 +95,27 @@ export class DocsService {
   private static readonly TITLE_OVERRIDES: Record<string, string> = {
     'faq': 'FAQ',
     'community-add-ons': 'Community Add-Ons',
+  }
+
+  /**
+   * Redline fork: field playbooks ("field-*.md", copied from playbooks/ at image build)
+   * sit right after Getting Started, and take their title from their first heading.
+   */
+  private order(slug: string): number {
+    if (slug.startsWith('field-')) return 2.5
+    return DocsService.DOC_ORDER[slug] ?? 999
+  }
+
+  private async fieldTitle(slug: string): Promise<string | null> {
+    if (!slug.startsWith('field-')) return null
+    try {
+      const text = await getFile(path.join(this.docsPath, `${slug}.md`), 'string')
+      if (!text) return null
+      const first = text.split('\n', 1)[0]
+      return first.startsWith('# ') ? first.slice(2).trim() : null
+    } catch {
+      return null
+    }
   }
 
   private prettify(filename: string) {

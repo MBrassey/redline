@@ -19,4 +19,6 @@ export const SERVICE_NAMES = {
   VAULTWARDEN: 'nomad_vaultwarden',
   JELLYFIN: 'nomad_jellyfin',
   TRANSLATE: 'nomad_translate',
+  // Redline fork: hardware-aware llama.cpp router, cited library answers and map field tools
+  REDLINE: 'nomad_redline',
 }

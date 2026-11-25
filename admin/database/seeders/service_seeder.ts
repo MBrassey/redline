@@ -118,6 +118,41 @@ export default class ServiceSeeder extends BaseSeeder {
       depends_on: SERVICE_NAMES.QDRANT,
     },
     {
+      // Redline fork. Built locally by install/install_redline.sh (no registry), so the
+      // install step finds the image already present and never pulls it.
+      service_name: SERVICE_NAMES.REDLINE,
+      friendly_name: 'Redline Field Assistant',
+      powered_by: 'Redline + llama.cpp',
+      display_order: 4,
+      description:
+        'Hardware-sized local AI with page-cited answers from the survival library, Boise playbooks, and map field tools (bearings, position fixes, nearest water, fuel, medical and parts)',
+      icon: 'IconCompass',
+      container_image: 'redline/nomad-redline:local',
+      source_repo: 'https://github.com/Crosstalk-Solutions/project-nomad',
+      container_command: null,
+      container_config: JSON.stringify({
+        HostConfig: {
+          RestartPolicy: { Name: 'unless-stopped' },
+          // NOMAD's storage folder IS the Redline vault: zim/ and maps/ already line up,
+          // and nothing else collides, so Kiwix, the map, and Redline share one copy of
+          // every file, and the same folder still boots from a drive with start.sh.
+          Binds: [
+            `${ServiceSeeder.NOMAD_STORAGE_ABS_PATH}:/vault`,
+            `${ServiceSeeder.NOMAD_STORAGE_ABS_PATH}/redline-cache:/cache`,
+          ],
+          PortBindings: { '8088/tcp': [{ HostPort: '8088' }] },
+        },
+        ExposedPorts: { '8088/tcp': {} },
+      }),
+      ui_location: '8088',
+      installed: false,
+      installation_status: 'idle',
+      is_dependency_service: false,
+      is_custom: false,
+      category: 'ai',
+      depends_on: null,
+    },
+    {
       service_name: SERVICE_NAMES.CYBERCHEF,
       friendly_name: 'Data Tools',
       powered_by: 'CyberChef',

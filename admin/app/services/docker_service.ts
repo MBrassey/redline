@@ -32,6 +32,9 @@ import { withLogRotation } from '../utils/log_rotation.js'
 // Written by install_nomad.sh with the host AMD GPU's gfx target.
 const AMD_GFX_MARKER_PATH = '/app/storage/.nomad-amd-gfx'
 
+/** Redline's router as seen from the admin container on the NOMAD network. */
+export const REDLINE_AI_URL = `http://${SERVICE_NAMES.REDLINE}:8088`
+
 @inject()
 export class DockerService {
   public docker: Docker
@@ -824,6 +827,31 @@ export class DockerService {
         }
       }
 
+      // Redline sizes itself to the hardware it can see: NVIDIA cards through CUDA,
+      // and AMD or Intel cards through Vulkan, which needs only /dev/dri (no ROCm).
+      let redlineDriConfigured = false
+      if (service.service_name === SERVICE_NAMES.REDLINE) {
+        const gpuResult = await this._detectGPUType()
+        if (gpuResult.type === 'nvidia') {
+          this._broadcast(service.service_name, 'gpu-config', `NVIDIA container runtime detected. Giving Redline every card...`)
+          gpuHostConfig = {
+            ...gpuHostConfig,
+            DeviceRequests: [{ Driver: 'nvidia', Count: -1, Capabilities: [['gpu']] }],
+          }
+        } else {
+          this._broadcast(
+            service.service_name,
+            'gpu-config',
+            `Passing /dev/dri so Redline can use AMD or Intel graphics through Vulkan. Without it Redline uses the CPU.`
+          )
+          gpuHostConfig = {
+            ...gpuHostConfig,
+            Devices: [{ PathOnHost: '/dev/dri', PathInContainer: '/dev/dri', CgroupPermissions: 'rwm' }],
+          }
+          redlineDriConfigured = true
+        }
+      }
+
       const ollamaEnv: string[] = []
       if (service.service_name === SERVICE_NAMES.OLLAMA) {
         ollamaEnv.push('OLLAMA_NO_CLOUD=1')
@@ -927,7 +955,19 @@ export class DockerService {
         // not the host's. Verified on NOMAD6, a working ROCm box: /dev/kfd is present
         // on the host and absent inside the admin container, so a pre-check would
         // strip GPU passthrough from a machine where it works.
-        if (!amdGpuConfigured || !this._isMissingDeviceError(error)) throw error
+        if (redlineDriConfigured && this._isMissingDeviceError(error)) {
+          // No /dev/dri on this host (a headless server): Redline runs on the CPU.
+          logger.warn(`[DockerService] /dev/dri rejected (${error?.message}); recreating Redline CPU-only`)
+          this._broadcast(service.service_name, 'gpu-config', `No /dev/dri on this host. Redline will use the CPU.`)
+          await container.remove({ force: true }).catch(() => {})
+          const { Devices, ...cpuHostConfig } = gpuHostConfig as any
+          container = await this.docker.createContainer(
+            buildCreateOptions(finalImage, cpuHostConfig, [...(containerConfig?.Env ?? []), ...appEnv])
+          )
+          await container.start()
+        } else if (!amdGpuConfigured || !this._isMissingDeviceError(error)) {
+          throw error
+        } else {
 
         logger.warn(
           `[DockerService] AMD device passthrough rejected by the daemon (${error?.message}); ` +
@@ -966,6 +1006,11 @@ export class DockerService {
           ])
         )
         await container.start()
+        }
+      }
+
+      if (service.service_name === SERVICE_NAMES.REDLINE) {
+        await this._adoptRedlineAsAiBackend()
       }
 
       this._broadcast(
@@ -1705,6 +1750,59 @@ export class DockerService {
    * fallback (card0/renderD128) the prior implementation used, which was wrong on
    * systems where the AMD GPU enumerates as card1+ (e.g. UM890 Pro 780M iGPU).
    */
+  /**
+   * Point the AI Assistant at Redline's OpenAI-compatible router, which serves chat
+   * and /v1/embeddings for the Knowledge Base, unless the user already chose a
+   * backend: a remote URL they set, or a local Ollama they installed. Mirrors the
+   * side effects of OllamaController.configureRemote.
+   */
+  private async _adoptRedlineAsAiBackend(): Promise<void> {
+    try {
+      const existing = await KVStore.getValue('ai.remoteOllamaUrl')
+      const ollama = await Service.query().where('service_name', SERVICE_NAMES.OLLAMA).first()
+      if (existing || !ollama || ollama.installed) {
+        logger.info('[DockerService] Redline installed; AI Assistant keeps its existing backend')
+        return
+      }
+      await KVStore.setValue('ai.remoteOllamaUrl', REDLINE_AI_URL)
+      ollama.installed = true
+      ollama.installation_status = 'idle'
+      await ollama.save()
+      await KVStore.setValue('chat.suggestionsEnabled', false)
+      const qdrant = await Service.query().where('service_name', SERVICE_NAMES.QDRANT).first()
+      if (qdrant && !qdrant.installed) {
+        this.createContainerPreflight(SERVICE_NAMES.QDRANT).catch((error) => {
+          logger.error({ err: error }, '[DockerService] Qdrant install for Redline failed')
+        })
+      }
+      // Embed NOMAD's docs, which in this fork include the field playbooks, once Qdrant
+      // is up. Embedding before it is installed fails each file permanently, not with a retry.
+      void this._embedDocsWhenQdrantReady()
+      this._broadcast(
+        SERVICE_NAMES.REDLINE,
+        'finalizing',
+        `AI Assistant now uses Redline's router at ${REDLINE_AI_URL}. Change it under Settings > AI Assistant.`
+      )
+    } catch (error: any) {
+      logger.error({ err: error }, '[DockerService] Could not point the AI Assistant at Redline')
+    }
+  }
+
+  private async _embedDocsWhenQdrantReady(): Promise<void> {
+    try {
+      for (let i = 0; i < 120; i++) {
+        const qdrant = await Service.query().where('service_name', SERVICE_NAMES.QDRANT).first()
+        if (qdrant?.installed) break
+        await new Promise((resolve) => setTimeout(resolve, 5000))
+      }
+      const ollamaService = new (await import('./ollama_service.js')).OllamaService()
+      const ragService = new (await import('./rag_service.js')).RagService(this, ollamaService)
+      await ragService.discoverNomadDocs(true)
+    } catch (error: any) {
+      logger.error({ err: error }, '[DockerService] Docs discovery after Redline install failed')
+    }
+  }
+
   private async _discoverAMDDevices(): Promise<
     Array<{ PathOnHost: string; PathInContainer: string; CgroupPermissions: string }>
   > {

@@ -76,3 +76,9 @@ admin/storage
 # Python bytecode (install/nomad-translate helper scripts)
 __pycache__/
 *.pyc
+
+# Redline: the vault holds models, ZIMs, maps and PDFs (hundreds of GB) and never enters git
+/vault/
+/dist/
+*.partial
+/.e2e/

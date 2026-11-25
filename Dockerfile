@@ -73,7 +73,7 @@ RUN set -eux; \
     /usr/local/bin/pmtiles version
 
 # Labels
-LABEL org.opencontainers.image.title="Project NOMAD" \
+LABEL org.opencontainers.image.title="Redline (Project NOMAD fork)" \
       org.opencontainers.image.description="The Project NOMAD Official Docker image" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.created="${BUILD_DATE}" \
@@ -105,6 +105,11 @@ RUN echo "{\"version\":\"${VERSION}\"}" > /app/version.json
 
 # Copy docs and README for access within the container
 COPY admin/docs /app/docs
+# Redline fork: the field playbooks (Boise, vegan food, vehicles, medicine, power)
+# appear in Docs as "field-*" pages, and the Knowledge Base embeds them with the
+# rest of the docs, so the AI Assistant can cite them. playbooks/ stays the source.
+COPY playbooks/ /tmp/playbooks/
+RUN for f in /tmp/playbooks/*.md; do n=$(basename "$f" .md); cp "$f" "/app/docs/field-$n.md"; done && rm -rf /tmp/playbooks
 COPY README.md /app/README.md
 
 # Empty Calibre library, seeded into storage/books on Calibre-Web install

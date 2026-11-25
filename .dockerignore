@@ -5,4 +5,7 @@ node_modules
 *.log
 admin/storage
 admin/node_modules
-admin/build
+admin/build# Redline: never send the vault (hundreds of GB) or build output to the Docker daemon
+vault
+dist
+eval
